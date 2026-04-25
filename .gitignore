@@ -1,0 +1,47 @@
+# help and documentation
+HELP.md
+
+# build and temporary directories
+.gradle
+build/
+!gradle/wrapper/gradle-wrapper.jar
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+# sensitive configuration files
+src/main/resources/application.properties
+
+### sts ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+bin/
+!**/src/main/**/bin/
+!**/src/test/**/bin/
+
+### intellij idea ###
+.idea
+*.iws
+*.iml
+*.ipr
+out/
+!**/src/main/**/out/
+!**/src/test/**/out/
+
+### netbeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+### vs code ###
+.vscode/
+
+### operating system files ###
+.DS_Store
+Thumbs.db

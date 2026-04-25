@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ro" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meditatii cu Andrei</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<header>
+    <a href="/" class="logo">Meditatii cu Andrei</a>
+    <div class="nav-links">
+        <a href="/despre" class="hover-underline">Despre Mine</a>
+        <a href="/contact" class="hover-underline">Contact</a>
+
+        <a th:if="${user != null && user.role == 'STUDENT' && user.isApproved}" href="/lectii" class="hover-underline" style="color: var(--color-gold);">Lectiile Mele</a>
+
+        <a th:if="${user != null && user.role == 'ADMIN'}" href="/dashboard" class="hover-underline">Dashboard</a>
+
+        <a th:if="${user == null}" href="/login" class="hover-underline">Autentificare</a>
+        <form th:if="${user != null}" th:action="@{/logout}" method="post" style="display: inline;">
+            <button type="submit" class="hover-underline" style="background: none; border: none; color: white; cursor: pointer; font-family: inherit; font-size: inherit; font-weight: 600;">Deconectare</button>
+        </form>
+
+        <a th:if="${user == null}" href="/creare-cont" class="btn-register">Creare Cont Elev</a>
+    </div>
+</header>
+
+<div th:if="${user != null && user.role == 'STUDENT' && !user.isApproved}" class="alert-error" style="margin: 20px auto; max-width: 800px; text-align: center;">
+    Momentan nu ai acces la lectii. Doar elevii care fac meditatii cu mine au acces la lectii :)
+    <a href="/contact" style="color: var(--color-gold); text-decoration: underline; font-weight: 700;">Contacteaza-ma aici</a>
+</div>
+
+<section class="hero">
+    <h1>Meditatii Cu Andrei La Informatica</h1>
+    <p>Meditatii dedicate pentru obtinerea notei maxime la examenul de Bacalaureat - <strong> Pregatire pas cu pas, peste 2 ani de experienta </strong></p>
+</section>
+
+<section class="stats-container">
+    <div class="stat-card hvr-grow-shadow">
+        <h3>De Ce Sa Ma Alegi?</h3>
+        <p>Pun accent pe intelegerea logica a algoritmilor, nu pe memorarea lor. Sedintele sunt interactive si adaptate ritmului tau de invatare.</p>
+    </div>
+    <div class="stat-card hvr-grow-shadow">
+        <h3>2+</h3>
+        <p>Ani De Experienta In Pregatirea Elevilor</p>
+    </div>
+    <div class="stat-card hvr-grow-shadow">
+        <h3><strong>Medalie De Argint</strong> La Faza Nationala</h3>
+        <p>Obtinuta la Olimpiada Nationala de Tehnologia Informatiei (Sectiunea Programare C#)</p>
+    </div>
+    <div class="stat-card hvr-grow-shadow">
+        <h3>9.95</h3>
+        <p>Nota Obtinuta La Bacalaureat La Informatica</p>
+    </div>
+    <div class="stat-card hvr-grow-shadow">
+        <h3>10</h3>
+        <p>Media De Admitere La FMI UBB Cluj-Napoca</p>
+    </div>
+</section>
+
+</body>
+</html>

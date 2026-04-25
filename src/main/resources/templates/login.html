@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ro" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Autentificare - Meditatii Andrei</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<header>
+    <a href="/" class="logo">Meditatii cu Andrei</a>
+    <div class="nav-links">
+        <a href="/despre" class="hover-underline">Despre Mine</a>
+        <a href="/contact" class="hover-underline">Contact</a>
+        <a href="/login" class="hover-underline" style="color: var(--color-gold);">Autentificare</a>
+        <a href="/creare-cont" class="btn-register">Creare Cont Elev</a>
+    </div>
+</header>
+
+<div class="form-wrapper">
+    <div class="form-container">
+        <h2>Autentificare</h2>
+
+        <div th:if="${param.error}" class="alert-error">Nume de utilizator sau parola incorecta.</div>
+        <div th:if="${param.logout}" class="alert-success">Te-ai deconectat cu succes.</div>
+
+        <form action="/login" method="post">
+            <input type="text" name="username" placeholder="Nume utilizator" required>
+            <input type="password" name="password" placeholder="Parola" required>
+            <button type="submit" class="btn-submit">Intra in Cont</button>
+        </form>
+
+        <a href="/" class="btn-back">Inapoi la pagina principala</a>
+    </div>
+</div>
+</body>
+</html>

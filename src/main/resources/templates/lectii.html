@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ro" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Lectii Disponibile - Meditatii Andrei</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<header>
+    <a href="/" class="logo">Meditatii cu Andrei</a>
+    <div class="nav-links">
+        <a href="/lectii" class="hover-underline" style="color: var(--color-gold);">Lectiile Mele</a>
+        <a href="/despre" class="hover-underline">Despre Mine</a>
+        <a href="/contact" class="hover-underline">Contact</a>
+
+        <form th:action="@{/logout}" method="post" style="display: inline;">
+            <button type="submit" class="hover-underline" style="background: none; border: none; color: white; cursor: pointer; font-family: inherit; font-size: inherit; font-weight: 600;">Deconectare</button>
+        </form>
+    </div>
+</header>
+
+<div class="content-container" style="background: transparent; border: none; box-shadow: none;">
+    <h1 style="text-align: center; margin-bottom: 40px;">Materiale de Studiu</h1>
+
+    <div class="stats-container" style="padding: 0;">
+        <div th:each="lectie : ${lectii}" class="stat-card hvr-grow-shadow" style="text-align: left; cursor: pointer;"
+             th:onclick="|window.location.href='/lectii/' + ${lectie.id}|">
+            <h3 th:text="${lectie.title}" style="margin-bottom: 10px;">Titlu Lectie</h3>
+            <p>Apasa pentru a deschide materialul complet.</p>
+            <div style="margin-top: 15px; color: var(--color-gold); font-weight: 600;">Citeste lectia &rarr;</div>
+        </div>
+
+        <div th:if="${#lists.isEmpty(lectii)}" style="text-align: center; width: 100%; color: var(--color-6);">
+            Inca nu au fost adaugate lectii. Reveniti curand!
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

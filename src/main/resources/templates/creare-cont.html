@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ro" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Creare Cont Elev - Meditatii Andrei</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<header>
+    <a href="/" class="logo">Meditatii cu Andrei</a>
+    <div class="nav-links">
+        <a href="/despre" class="hover-underline">Despre Mine</a>
+        <a href="/contact" class="hover-underline">Contact</a>
+        <a th:if="${user == null}" href="/login" class="hover-underline">Autentificare</a>
+
+        <form th:if="${user != null}" th:action="@{/logout}" method="post" style="display: inline;">
+            <button type="submit" class="hover-underline" style="background: none; border: none; color: white; cursor: pointer; font-family: inherit; font-size: inherit; font-weight: 600;">Deconectare</button>
+        </form>
+
+        <a th:if="${user == null}" href="/creare-cont" class="btn-register">Creare Cont Elev</a>
+    </div>
+</header>
+
+<div class="form-wrapper">
+    <div class="form-container">
+        <h2>Creare Cont Elev</h2>
+
+        <div th:if="${success}" th:text="${success}" class="alert-success"></div>
+        <div th:if="${error}" th:text="${error}" class="alert-error"></div>
+
+        <form th:if="${success == null}" action="/register" method="post">
+
+            <div class="input-group">
+                <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+                <input type="text" name="username" placeholder="Nume utilizator" minlength="5" required>
+            </div>
+
+            <div class="input-group">
+                <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+                <input type="password" name="password" placeholder="Parola" minlength="5" pattern="(?=.*\d)(?=.*[A-Z]).{5,}" title="Respecta regulile de mai jos" required>
+            </div>
+
+            <div class="password-rules">
+                Parola ta trebuie sa contina:
+                <ul style="margin: 5px 0 0 0; padding-left: 20px;">
+                    <li>Minim 5 caractere</li>
+                    <li>Cel putin o litera mare</li>
+                    <li>Cel putin o cifra</li>
+                </ul>
+            </div>
+
+            <button type="submit" class="btn-submit">Inregistrare</button>
+        </form>
+
+        <a href="/" class="btn-back">Inapoi la pagina principala</a>
+    </div>
+</div>
+</body>
+</html>

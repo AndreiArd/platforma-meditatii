@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ro" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Despre Mine - Meditatii Andrei</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<header>
+    <a href="/" class="logo">Meditatii cu Andrei</a>
+    <div class="nav-links">
+        <a href="/despre" class="hover-underline" style="color: var(--color-gold);">Despre Mine</a>
+        <a href="/contact" class="hover-underline">Contact</a>
+
+        <a th:if="${user != null && user.role == 'STUDENT' && user.isApproved}" href="/lectii" class="hover-underline">Lectiile Mele</a>
+        <a th:if="${user != null && user.role == 'ADMIN'}" href="/dashboard" class="hover-underline">Dashboard</a>
+
+        <a th:if="${user == null}" href="/login" class="hover-underline">Autentificare</a>
+        <form th:if="${user != null}" th:action="@{/logout}" method="post" style="display: inline;">
+            <button type="submit" class="hover-underline" style="background: none; border: none; color: white; cursor: pointer; font-family: inherit; font-size: inherit; font-weight: 600;">Deconectare</button>
+        </form>
+
+        <a th:if="${user == null}" href="/creare-cont" class="btn-register">Creare Cont Elev</a>
+    </div>
+</header>
+
+<div class="content-container">
+    <h1>Salut, sunt Andrei!</h1>
+    <p>Sunt pasionat de informatica, iar scopul meu este sa te ajut sa o intelegi si sa te folosesti de ea ca instrument puternic pentru viitorul tau!</p>
+    <p>Primul meu contact cu informatica a fost in liceu, cand am inceput sa rezolv probleme simple de algoritmica.</p>
+    <p>De atunci, am evoluat pas cu pas, am obtinut premii la olimpiada, iar din timpul facultatii am inceput sa dau meditatii pentru elevi de liceu.</p>
+    <p>Intotdeauna mi-a placut sa le explic colegilor sau celor din jur concepte pe care nu le intelegeau..</p>
+    <p>.. si asa am ajuns sa ajut elevi mai mici decat mine cu explicatii si probleme rezolvate in fiecare weekend.</p>
+    <p>Parcursul meu academic a fost construit pe multa munca si pasiune pentru cod:</p>
+
+    <ul>
+        <li><strong>Medalie de Argint</strong> la faza nationala a Olimpiadei de Tehnologia Informatiei (Sectiunea Programare C#)</li>
+        <li>Nota <strong>9.95</strong> obtinuta la examenul de Bacalaureat la proba de Informatica</li>
+        <li>Media <strong>10</strong> la admiterea in cadrul FMI UBB Cluj-Napoca</li>
+    </ul>
+
+    <p>Am peste <strong>2 ani de experienta</strong> in pregatirea elevilor. Metoda mea de predare se bazeaza pe rabdare, explicatii pas cu pas si foarte multa practica pe subiecte reale de examen. Indiferent de nivelul de la care pornesti, cu o strategie clara, nota maxima la Bacalaureat este un obiectiv realizabil.</p>
+    <p>Daca vrei sa incepem pregatirea, te invit sa ma contactezi!</p>
+</div>
+
+</body>
+</html>

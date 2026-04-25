@@ -1,0 +1,458 @@
+/* global color variables */
+:root {
+    --color-1bg: rgb(0, 0, 20);
+    --color-3bg: rgb(15, 18, 30);
+    --color-2bg: rgb(26, 30, 60);
+    --color-4bg: rgb(15, 18, 30);
+    --color-6: #c9af98;
+    --color-5: rgb(200, 200, 200);
+    --color-gold: rgb(142, 101, 33);
+}
+
+/* global page styles */
+body {
+    margin: 0;
+    font-family: "Outfit", sans-serif;
+    font-optical-sizing: auto;
+    background-color: var(--color-1bg);
+    color: var(--color-5);
+}
+
+/* main navigation bar layout */
+header {
+    background-color: var(--color-3bg);
+    padding: 20px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--color-gold);
+}
+
+/* logo text formatting */
+.logo {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--color-gold);
+    text-decoration: none;
+}
+
+/* navigation links alignment */
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* general navigation link styles */
+.nav-links a {
+    text-decoration: none;
+    color: var(--color-5);
+    font-weight: 600;
+}
+
+/* primary registration button */
+.btn-register {
+    background-color: var(--color-gold);
+    color: var(--color-1bg) !important;
+    padding: 10px 20px;
+    border-radius: 4px;
+    font-weight: 700;
+    transition: background-color 0.3s;
+}
+
+/* registration button hover state */
+.btn-register:hover {
+    background-color: var(--color-6);
+}
+
+/* hero section layout */
+.hero {
+    text-align: center;
+    padding: 80px 20px;
+    background-color: var(--color-2bg);
+}
+
+/* hero heading styles */
+.hero h1 {
+    font-size: 48px;
+    font-weight: 900;
+    margin-bottom: 10px;
+    color: var(--color-5);
+}
+
+/* hero paragraph styles */
+.hero p {
+    font-size: 20px;
+    font-weight: 300;
+    max-width: 600px;
+    margin: 0 auto 30px auto;
+    color: var(--color-6);
+}
+
+/* text highlight elements */
+strong {
+    color: var(--color-gold);
+    font-weight: 700;
+}
+
+/* vertical statistics container */
+.stats-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    padding: 60px 20px;
+}
+
+/* individual metric card styles */
+.stat-card {
+    background-color: var(--color-4bg);
+    padding: 30px;
+    border-radius: 8px;
+    text-align: center;
+    width: 100%;
+    max-width: 800px;
+    box-sizing: border-box;
+    border: 1px solid rgba(200, 200, 200, 0.2);
+}
+
+/* numeric card titles */
+.stat-card h3 {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--color-5);
+    margin: 0 0 10px 0;
+}
+
+/* internal card text highlight */
+.stat-card strong {
+    color: var(--color-5);
+}
+
+/* card description text formatting */
+.stat-card p {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--color-6);
+    line-height: 1.5;
+}
+
+/* scaling animation on hover */
+.hvr-grow-shadow {
+    display: inline-block;
+    vertical-align: middle;
+    transform: perspective(1px) translateZ(0);
+    box-shadow: 0 0 1px rgba(255, 255, 255, 0);
+    transition-duration: 0.3s;
+    transition-property: box-shadow, transform;
+}
+
+.hvr-grow-shadow:hover,
+.hvr-grow-shadow:focus,
+.hvr-grow-shadow:active {
+    box-shadow: 0 10px 20px -10px rgba(0, 0, 0, 0.8);
+    transform: scale(1.03);
+    border-color: var(--color-6);
+}
+
+/* underline animation configuration */
+.hover-underline {
+    position: relative;
+    display: inline-block;
+    padding: 0.3em 0.6em;
+}
+
+.hover-underline::before,
+.hover-underline::after {
+    content: '';
+    position: absolute;
+    height: 2px;
+    width: 100%;
+    background: var(--color-5);
+    transform: scaleX(0);
+    transition: transform 0.2s ease-out;
+}
+
+.hover-underline::before {
+    top: 0;
+    left: 0;
+    transform-origin: left;
+}
+
+.hover-underline::after {
+    bottom: 0;
+    left: 0;
+    transform-origin: right;
+}
+
+.hover-underline:hover::before,
+.hover-underline:hover::after {
+    transform: scaleX(1);
+}
+
+/* authentication form layout */
+.form-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 100px);
+    padding: 20px;
+}
+
+/* central form container */
+.form-container {
+    background-color: var(--color-4bg);
+    padding: 40px;
+    border-radius: 8px;
+    width: 350px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(200, 200, 200, 0.1);
+    text-align: center;
+}
+
+.form-container h2 {
+    color: var(--color-5);
+    margin-bottom: 30px;
+}
+
+/* form input field styles */
+.form-container input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border-radius: 4px;
+    border: 1px solid rgba(200, 200, 200, 0.2);
+    background: var(--color-3bg);
+    color: var(--color-5);
+    box-sizing: border-box;
+    font-family: "Outfit", sans-serif;
+}
+
+/* primary form submission button */
+.btn-submit {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--color-gold);
+    color: var(--color-1bg);
+    border: none;
+    border-radius: 4px;
+    font-weight: 700;
+    font-family: "Outfit", sans-serif;
+    font-size: 16px;
+    cursor: pointer;
+    margin-bottom: 15px;
+    transition: background-color 0.3s;
+}
+
+.btn-submit:hover {
+    background-color: var(--color-6);
+}
+
+/* navigation back link styles */
+.btn-back {
+    display: block;
+    color: var(--color-6);
+    text-decoration: none;
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+.btn-back:hover {
+    color: var(--color-5);
+}
+
+/* success feedback alerts */
+.alert-success {
+    background-color: rgba(76, 175, 80, 0.1);
+    color: #81c784;
+    border: 1px solid #81c784;
+    padding: 10px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+/* error feedback alerts */
+.alert-error {
+    background-color: rgba(244, 67, 54, 0.1);
+    color: #e57373;
+    border: 1px solid #e57373;
+    padding: 10px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+/* general content container */
+.content-container {
+    max-width: 800px;
+    margin: 60px auto;
+    padding: 40px;
+    background-color: var(--color-4bg);
+    border-radius: 8px;
+    border: 1px solid rgba(200, 200, 200, 0.1);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+    line-height: 1.8;
+}
+
+/* container heading styles */
+.content-container h1 {
+    color: var(--color-5);
+    font-size: 36px;
+    margin-top: 0;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* general container text formatting */
+.content-container p,
+.content-container ul {
+    font-size: 16px;
+    color: var(--color-6);
+    margin-bottom: 20px;
+}
+
+/* input and icon group positioning */
+.input-group {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+/* input padding adjustment for icons */
+.input-group input {
+    margin-bottom: 0 !important;
+    padding-left: 45px !important;
+}
+
+/* absolute positioning for input icons */
+.input-icon {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--color-6);
+    width: 20px;
+    height: 20px;
+}
+
+/* password requirement box styles */
+.password-rules {
+    background-color: rgba(255, 255, 255, 0.03);
+    border-left: 3px solid var(--color-gold);
+    padding: 12px;
+    font-size: 13px;
+    color: var(--color-6);
+    text-align: left;
+    margin-bottom: 20px;
+    border-radius: 0 4px 4px 0;
+    line-height: 1.5;
+}
+
+/* contact page layout */
+.contact-wrapper {
+    text-align: center;
+}
+
+/* contact item styles */
+.contact-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin: 25px 0;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--color-5);
+    text-decoration: none;
+    transition: color 0.3s, transform 0.3s;
+}
+
+/* contact item hover state */
+.contact-item:hover {
+    color: var(--color-gold);
+    transform: scale(1.05);
+}
+
+/* contact icon color and size */
+.contact-icon {
+    width: 28px;
+    height: 28px;
+    color: var(--color-gold);
+}
+
+/* administrative data tables */
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 40px;
+    background-color: var(--color-4bg);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* table header and cell padding */
+.admin-table th, .admin-table td {
+    padding: 15px 20px;
+    text-align: left;
+    border-bottom: 1px solid rgba(200, 200, 200, 0.05);
+}
+
+/* table header color and weight */
+.admin-table th {
+    background-color: var(--color-3bg);
+    color: var(--color-gold);
+    font-weight: 700;
+}
+
+/* table row hover effect */
+.admin-table tr:hover {
+    background-color: rgba(255, 255, 255, 0.02);
+}
+
+/* administrative action buttons */
+.btn-small {
+    padding: 6px 12px;
+    font-size: 13px;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-block;
+    transition: opacity 0.3s;
+}
+
+/* action button hover state */
+.btn-small:hover {
+    opacity: 0.8;
+}
+
+/* specific color classes for action buttons */
+.btn-success { background-color: #2e7d32; color: #ffffff; }
+.btn-danger { background-color: #c62828; color: #ffffff; }
+.btn-edit { background-color: var(--color-5); color: var(--color-1bg); }
+.btn-warning { background-color: #f57c00; color: #ffffff; }
+
+/* account status badge formatting */
+.status-badge {
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* active status colors */
+.status-active {
+    background-color: rgba(46, 125, 50, 0.2);
+    color: #81c784;
+    border: 1px solid #81c784;
+}
+
+/* inactive status colors */
+.status-inactive {
+    background-color: rgba(198, 40, 40, 0.2);
+    color: #e57373;
+    border: 1px solid #e57373;
+}
